@@ -22,6 +22,7 @@ flowchart LR
     gallery["ImageGallery, Library<br/><b>Gabriel</b>, Bryan"]
     viewer["SplatViewer · three.js + gaussian-splats-3d<br/><b>Xiong Yang</b>"]
   end
+<img width="6376" height="7673" alt="diagram" src="https://github.com/user-attachments/assets/93a85bc2-80f0-4a4b-8e0e-7a97b41738b3" />
 
   subgraph backend["Backend · Node + Express, port 5005"]
     api["HTTP API · server.js<br/>/upload, /jobs, /jobs/:id, result.ply, /wiki<br/><b>Gabriel</b>, Xiong Yang"]
