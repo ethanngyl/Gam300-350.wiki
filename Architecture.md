@@ -9,7 +9,7 @@ High-level flow of data through the system:
 The frontend and backend are developed as independent, standalone pieces connected by an upload bridge; the backend and engine are connected by a second bridge that delivers the finished `.ply`.
 
 *(Expand this page with an actual diagram and more detail as the architecture firms up — this is a starting skeleton based on the PDD.)*
-
+```mermaid
 flowchart LR
   user(["Browser user"])
   team(["Teammate on the shared link"])
@@ -87,3 +87,4 @@ flowchart LR
   vm -. runs .-> api
   docker -. packages .-> api
   launch -. starts .-> api
+```
