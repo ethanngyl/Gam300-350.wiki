@@ -8,4 +8,4 @@ High-level flow of data through the system:
 
 The frontend and backend are developed as independent, standalone pieces connected by an upload bridge; the backend and engine are connected by a second bridge that delivers the finished `.ply`.
 
-![Architecture](https://github.com/user-attachments/assets/364a0ee5-3f0f-4e64-9e65-6064fa47437b)
+![Architecture](https://github.com/user-attachments/assets/96c47818-6da8-4cf3-bb23-f433a78516c8)
