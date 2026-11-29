@@ -1,5 +1,3 @@
-# Architecture
-
 High-level flow of data through the system:
 
 **1. Website (React, packages/src/web-app)**: The user takes photos with the browser's camera, uploads photos or videos, or picks photos from their Media Library. The Photo Editor flags blurry, dark or near-duplicate photos before upload (40–80 overlapping photos are recommended). The files are sent to the backend's REST API (/api/v1/upload). Builds then run in the background: a build panel shows each one's progress, and leaving the page doesn't stop it.
