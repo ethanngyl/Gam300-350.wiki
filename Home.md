@@ -28,5 +28,6 @@ Genesis turns photos or a short video of a real object into a 3D model you can v
 - [Methodology](Methodology): the reconstruction pipeline and how we built it
 - [Technical Requirements](Technical-Requirements): what each part of the system must do
 - [Architecture](Architecture): how data flows between the website, backend, VM and engine
+- [Dependencies](Dependencies): every library and tool we use, and why
 - [Use Cases](Use-Cases): who uses Genesis and the main things they do
 - [Demo Concept](Demo-Concept): what we show and how
