@@ -12,7 +12,7 @@ High-level flow of data through the system:
     - recenters the result (normalize_ply.py, optionally auto-cropped).
 Each job's progress is saved to its status.json, so waiting builds resume after a restart. The finished .ply is served through the API.
 
-**3. Shared library (the VM)**: Each team machine sends its finished jobs (photos and .ply) to the VM. Every machine's Media Library then lists the user's models from there, so a model built on one machine is visible from any other.
+**3. Shared library (the VM)**: Each machine sends its finished jobs (photos and .ply) to the VM. Every machine's Media Library then lists the user's models from there, so a model built on one machine is visible from any other.
 
 **4. Engine (C++20 / Qt / OpenGL, engine)**: One splat renderer (SplatRenderer.cpp) is used in two places:
     **- Desktop Editor**: opens .ply files, arranges models into scenes, and exports them. It signs in with the same accounts and downloads models through the backend API. It can also build models on the same PC with the same tools, without the server.
