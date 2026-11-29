@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Team</h1>
 <p><strong>Team name:</strong> CoDe-Fine<br>
 <strong>Project title:</strong> Genesis</p>
 <h2>Members and roles</h2>
