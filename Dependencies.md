@@ -1,5 +1,3 @@
-# Dependencies
-
 This page lists every library and tool the project depends on: what it does, why we chose it, how we use it, and which files use it. The npm packages are declared in [`packages/package.json`](../blob/main/packages/package.json) and locked in `packages/package-lock.json` (install with `npm ci` in `packages/`).
 
 We keep the number of dependencies small on purpose. Where Node.js has something built in, we use that instead (see [Built into Node.js](#built-into-nodejs-no-package-needed)).
