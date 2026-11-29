@@ -14,7 +14,7 @@ Each job's progress is saved to its status.json, so waiting builds resume after 
 
 **4. Engine (C++20 / Qt / OpenGL, engine)**: One splat renderer (SplatRenderer.cpp) is used in two places:
     **- Desktop Editor**: opens .ply files, arranges models into scenes, and exports them. It signs in with the same accounts and downloads models through the backend API. It can also build models on the same PC with the same tools, without the server.
-    **- Website Viewer**: the same renderer, compiled to WebAssembly (@codefine/splat-renderer), draws models in the browser on the model page and in the Scene Builder.
+    **- Website Viewer**: the same renderer, compiled to WebAssembly (@codefine/splat-renderer), draws models in the browser on the model page.
 
 **5. Metrics**: The pipeline records how long each phase took, the training stats and the hardware for every build (metrics.jsonl). The desktop editor can record per-frame performance. The metrics dashboard (packages/src/metrics-dashboard) shows both.
 
