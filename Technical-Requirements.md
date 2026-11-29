@@ -41,14 +41,14 @@
 ### Reliability, security and performance
 
 18. Rate limits protect the API:
-    - 600 requests a minute;
-    - 10 builds an hour and 30 a day per user;
-    - 60 model downloads an hour;
+    - 600 requests a minute.
+    - 10 builds an hour and 30 a day per user.
+    - 60 model downloads an hour.
     - sign-up and sign-in are also limited per address.
 19. Common errors are handled with clear messages and no crashes:
-    - **no network:** a notice that the user is offline;
-    - **server errors:** clear JSON error messages;
-    - **missing data:** a removed model or photo is explained;
+    - **no network:** a notice that the user is offline.
+    - **server errors:** clear JSON error messages.
+    - **missing data:** a removed model or photo is explained.
     - **crashes:** a page that crashes shows a Reload screen.
 20. Uploaded files are checked by their content, not their name. Only JPEG and PNG photos, and only supported video formats, are accepted.
 21. Every push runs CI: backend tests, ESLint, a C++ linter and Python checks. Stress tests (ramp, heavy load, soak) check how the backend behaves under load and over time.
