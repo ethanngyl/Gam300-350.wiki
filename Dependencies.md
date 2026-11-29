@@ -1,4 +1,4 @@
-This page lists every library and tool the project depends on: what it does, why we chose it, how we use it, and which files use it. The npm packages are declared in [`packages/package.json`](../blob/main/packages/package.json) and locked in `packages/package-lock.json` (install with `npm ci` in `packages/`).
+This page lists every library and tool the project depends on: what it does, why we chose it, how we use it, and which files use it. The npm packages are declared in `packages/package.json` and locked in `packages/package-lock.json` (install with `npm ci` in `packages/`).
 
 We keep the number of dependencies small on purpose. Where Node.js has something built in, we use that instead (see [Built into Node.js](#built-into-nodejs-no-package-needed)).
 
@@ -91,13 +91,13 @@ The backend needs **Node.js 22.13 or newer** for these.
 | `node:crypto` | Password hashing (scrypt), session tokens and reset codes. |
 | `node:test` | The backend test runner (`npm test`, `backend/tests/*.test.js`). |
 | `node:child_process` | Running COLMAP, Brush and the Python tools from the pipeline (`backend/pipeline.js`). |
-| `fetch` / `WebSocket` | Requests to the VM, and reading the server's memory in the soak stress test. |
+| `fetch` | Requests to the VM, and reading the server's memory in the soak stress test. |
 
 ---
 
 ## Python packages (`tools/requirements.txt`)
 
-Used by the pipeline's helper scripts. `start.bat` / `start.sh` install them automatically. **Python 3.10–3.13** is needed, because `rembg` doesn't support newer versions yet.
+Used by the pipeline's helper scripts. `start.bat` / `start.sh` install them automatically. **Python 3.10** is needed, because `rembg` doesn't support newer versions yet.
 
 | Package | Used by | What for |
 |---|---|---|
