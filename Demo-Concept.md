@@ -21,4 +21,6 @@ The demo shows a small "handmade shop item" (a ceramic piece, a figurine or jewe
 
 ## Backup plan
 
-If the network or a live build fails, the demo continues with models and scenes prepared beforehand, all stored in the demo account.
+**A live build fails:** show the failure message and its tips. Then open, from the Media Library, a model of the same object that the team built before the demo.
+
+**The network fails:** the website needs the server, so switch to the desktop editor, which opens models already downloaded to it (and the bundled samples) without a connection.
