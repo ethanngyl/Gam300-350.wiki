@@ -5,7 +5,7 @@
 3. Before upload, photos are checked for blur, darkness / brightness and near-duplicates. The user can either fix them themselves or by using the website's Photo Editor.
 4. Builds run in the background. The user can leave the page, follow progress in a build panel, cancel, and find the finished model in their Media Library.
 
-### Reconstruction (backend)
+### Pipeline (backend)
 
 5. The backend (Node.js / Express) receives uploads through a versioned REST API (`/api/v1`) and turns each one into a job.
 6. For videos, frames are extracted first. Background removal is optional.
