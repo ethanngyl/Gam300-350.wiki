@@ -10,19 +10,19 @@ We keep the number of dependencies small on purpose. Where Node.js has something
 
 These are installed on every machine that runs the website or the backend.
 
-### express (^5.2.1): web server and REST API
+### express (5.2.1): web server and REST API
 - **What it does:** a minimal web framework for Node.js: routing, middleware, and JSON request/response handling.
 - **Why we use it:** it's the standard choice for a Node REST API, with a small, well-known API surface. Express 5 also passes errors from async route handlers to the error middleware automatically.
 - **How we use it:** `server.js` creates the app, mounts the `/api/v1` routers, serves the built website, and installs the JSON error handler. Each file in `routes/` is an `express.Router()`.
 - **Files:** `backend/server.js`, `backend/routes/*.js` (account, auth, catalog, docs, feedback, jobs, libraryStore, metrics, passwordReset, sampleJobs, scenes), `metrics-dashboard/server.js`.
 
-### multer (^2.3.0): photo and video uploads
+### multer (2.3.0): photo and video uploads
 - **What it does:** parses `multipart/form-data` requests and saves the uploaded files to disk.
 - **Why we use it:** Express doesn't handle file uploads itself. multer streams files straight to disk instead of holding them in memory, and enforces file-size and file-count limits.
 - **How we use it:** photos are saved into the job's `images/` folder with stable names (`0000.jpg`, `0001.jpg`, …), with limits of 400 files and 30 MB each. Videos and GIFs use a separate configuration. Its errors, such as a file being too large, are turned into clear 400/413 replies.
 - **Files:** `backend/middleware/uploads.js`, `backend/middleware/errors.js`.
 
-### file-type (^22.1.0): checking what a file really is
+### file-type (22.1.0): checking what a file really is
 - **What it does:** detects a file's real type from its first bytes (its "magic number"), not from its name.
 - **Why we use it:** a file's name and the type the browser reports can't be trusted. Checking the content stops non-images being uploaded as photos, and lets us rename a real JPEG that was sent as `photo.heic`.
 - **How we use it:** after multer saves an upload, each file is checked. Anything that isn't a real JPEG/PNG (photos), or a video/GIF (the Video Extractor), is rejected, and wrongly named files are renamed to match their content.
@@ -40,7 +40,7 @@ These are installed on every machine that runs the website or the backend.
 - **How we use it:** `services/mail.js` builds a plain-text email (no links, images or tracking) and sends it with the SMTP settings from `.env`. Only the VM (or a machine in local mode) sends email, team machines ask the VM. In development, emails can be written to a folder instead (`MAIL_OUTBOX_DIR`).
 - **Files:** `backend/services/mail.js`.
 
-### react / react-dom (^19.2.8): the website's user interface
+### react / react-dom (19.2.8): the website's user interface
 - **What it does:** React builds the interface from components, react-dom renders them in the browser.
 - **Why we use it:** the project brief specifies a JavaScript/React frontend. Components keep each screen (Capture, Photo Editor, Media Library, Scene Builder, …) self-contained.
 - **How we use it:** `main.jsx` renders `<App />` into the page. Every screen is a function component using hooks (`useState`, `useEffect`, …). `react-dom`'s `createPortal` draws dialogs and menus above the rest of the page.
@@ -52,13 +52,13 @@ These are installed on every machine that runs the website or the backend.
 - **How we use it:** it's the default viewer on the model page. `EngineSplatViewer.jsx` downloads the `.ply` in chunks, copies them straight into WebAssembly memory, and renders on demand. The compiled files (`dist/`) aren't committed: run `engine/build-web.bat` (or `build-web.sh`) to build them.
 - **Files:** `web-app/EngineSplatViewer.jsx`, `web-app/codefineEngine.js`. Source: `engine/web/WebMain.cpp`, `engine/web/package/index.js`.
 
-### @mkkellogg/gaussian-splats-3d (^0.4.7): fallback and Scene Builder viewer
+### @mkkellogg/gaussian-splats-3d (0.4.7): fallback and Scene Builder viewer
 - **What it does:** an open-source Gaussian splat viewer for three.js (WebGL rendering, depth sorting, orbit controls).
 - **Why we use it:** it was the website's first splat viewer, before our engine was compiled to WebAssembly. It's kept as a fallback when the engine can't start (e.g. no WebGL2), and for the Scene Builder, which shows several models at once with move/rotate/scale tools.
 - **How we use it:** `SplatViewer.jsx` uses it only when the engine viewer is unavailable. `SceneViewport.jsx` loads every model in the scene into one viewer, each with its own transform.
 - **Files:** `web-app/SplatViewer.jsx`, `web-app/SceneViewport.jsx`.
 
-### three (^0.186.0): 3D helpers for the website
+### three (0.186.0): 3D helpers for the website
 - **What it does:** the three.js 3D library.
 - **Why we use it:** gaussian-splats-3d is built on it, and it gives us ready-made controls and a mesh viewer.
 - **How we use it:** `ObjViewer.jsx` previews exported `.obj` files with `OrbitControls`. `SceneViewport.jsx` uses `TransformControls` for the move/rotate/scale gizmo in the Scene Builder.
@@ -72,14 +72,14 @@ These are needed only to build, lint and test, they're not part of the running s
 
 | Package | What it does | How / where we use it |
 |---|---|---|
-| **vite** (^8.3.0) | Dev server and production bundler | `npm run dev` (live reload) and `npm run build` (writes `web-app/dist/`, served by the backend). Configs: `vite.config.js` (website), `vite.metrics.config.js` (metrics dashboard). |
-| **@vitejs/plugin-react** (^6.1.1) | React support for Vite (JSX, fast refresh) | Loaded in both Vite configs. |
-| **eslint** (^10.10.0) + **@eslint/js** (^10.0.1) | JavaScript linter and its recommended rules | `npm run lint`, blocking in CI. Config: `eslint.config.js`. |
-| **eslint-plugin-react-hooks** (^7.1.1) | Checks the rules of React hooks (e.g. missing effect dependencies) | `eslint.config.js` |
-| **eslint-plugin-react-refresh** (^0.5.6) | Warns when a file breaks Vite's fast refresh | `eslint.config.js` |
-| **globals** (^17.12.0) | Lists of global names (browser, Node) for ESLint | `eslint.config.js`, so `window` / `process` aren't flagged as undefined. |
+| **vite** (8.3.0) | Dev server and production bundler | `npm run dev` (live reload) and `npm run build` (writes `web-app/dist/`, served by the backend). Configs: `vite.config.js` (website), `vite.metrics.config.js` (metrics dashboard). |
+| **@vitejs/plugin-react** (6.1.1) | React support for Vite (JSX, fast refresh) | Loaded in both Vite configs. |
+| **eslint** (10.10.0) + **@eslint/js** (10.0.1) | JavaScript linter and its recommended rules | `npm run lint`, blocking in CI. Config: `eslint.config.js`. |
+| **eslint-plugin-react-hooks** (7.1.1) | Checks the rules of React hooks (e.g. missing effect dependencies) | `eslint.config.js` |
+| **eslint-plugin-react-refresh** (0.5.6) | Warns when a file breaks Vite's fast refresh | `eslint.config.js` |
+| **globals** (17.12.0) | Lists of global names (browser, Node) for ESLint | `eslint.config.js`, so `window` / `process` aren't flagged as undefined. |
 | **@apidevtools/swagger-parser** (10.1.1) | Reads and validates OpenAPI documents | Backend tests load `backend/openapi.yaml`, check it's valid, and check that real replies match it (`tests/openapi.test.js`, `auth.test.js`, `adapters.test.js`). |
-| **@types/react**, **@types/react-dom** (^19.2) | Type definitions for React | Editor autocomplete and hints only, the project isn't written in TypeScript. |
+| **@types/react**, **@types/react-dom** (19.2) | Type definitions for React | Editor autocomplete and hints only, the project isn't written in TypeScript. |
 
 ---
 
