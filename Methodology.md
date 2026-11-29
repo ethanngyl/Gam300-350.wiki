@@ -1,5 +1,3 @@
-# Methodology
-
 ## Pipeline
 
 1. **Capture:** photos (or a video) of an object are taken from many angles all the way around it, with plenty of overlap between shots. The website needs at least 8 photos and recommends 40-80.
