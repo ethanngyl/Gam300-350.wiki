@@ -1,5 +1,3 @@
-# Demo Concept
-
 ## Core idea: from a real object to a 3D product listing
 
 The demo shows a small "handmade shop item" (a ceramic piece, a figurine or jewellery) going from the real object to an interactive 3D model, and then compares it against a normal product listing with flat photos.
