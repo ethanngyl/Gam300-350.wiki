@@ -1,5 +1,3 @@
-# Technical Requirements
-
 ### Capture (website)
 
 1. A web and mobile website, built in JavaScript/React and separate from the engine, lets a user capture an object with the browser's camera, upload photos or videos, or reuse photos from their Media Library.
