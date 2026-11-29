@@ -2,7 +2,7 @@
 
 1. **Capture:** photos (or a video) of an object are taken from many angles all the way around it, with plenty of overlap between shots. The website needs at least 8 photos and recommends 40-80.
 2. **Photo checks:** before upload, the website checks each photo for blur, poor exposure and near-duplicates, so problems are fixed before a build rather than discovered after it. Edits are applied to copies; the originals are never changed.
-3. **Frames and masks:** for videos, frames are extracted first. Background removal is optional and works best for turntable captures.
+3. **Frames and masks:** for videos, frames are extracted first. Background removal is optional, but recommended for all capture methods.
 4. **Camera positions:** COLMAP (structure from motion) works out where each photo was taken from and builds a sparse point cloud of the object.
 5. **Gaussian splats:** Brush trains a Gaussian splat model on the photos and COLMAP's output. The result is a `.ply` file of splats, each with a position, size, rotation, colour and opacity, which together reproduce the object's appearance. The user picks the model detail (Low, Medium or High), which sets the number of training steps.
 6. **Rendering:** our own C++ engine draws the splats directly, both in the desktop editor and in the website (the same renderer compiled to WebAssembly). The website exports `.ply` and `.obj`; the desktop editor also exports `.glb` and `.stl`.
