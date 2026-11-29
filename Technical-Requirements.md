@@ -1,14 +1,14 @@
 ### Capture (website)
 
 1. A web and mobile website, built in JavaScript/React and separate from the engine, lets a user capture an object with the browser's camera, upload photos or videos, or reuse photos from their Media Library.
-2. At least 8 photos are needed, and the user is encouraged to submit as many as overlapping photos as possible. An upload can have up to 400 photos (30 MB each), or up to 10 videos / animated GIFs.
+2. At least 8 photos are needed, and the user is encouraged to submit as many overlapping photos as possible. An upload can have up to 400 photos (30 MB each), or up to 10 videos / animated GIFs.
 3. Before upload, photos are checked for blur, darkness / brightness and near-duplicates. The user can either fix them themselves or by using the website's Photo Editor.
 4. Builds run in the background. The user can leave the page, follow progress in a build panel, cancel, and find the finished model in their Media Library.
 
 ### Reconstruction (backend)
 
 5. The backend (Node.js / Express) receives uploads through a versioned REST API (`/api/v1`) and turns each one into a job.
-6. For videos, frames are extracted first. Background removal is optional, but recommended for all methods.
+6. For videos, frames are extracted first. Background removal is optional.
 7. COLMAP runs in the backend to work out the camera positions and a sparse point cloud.
 8. A Gaussian splat model is trained with Brush on COLMAP's output. The result is recentred and saved as a `.ply` file.
 9. Builds wait in a queue: each user runs one build at a time, and different users' builds run in parallel. An optional machine-wide limit can be set.
